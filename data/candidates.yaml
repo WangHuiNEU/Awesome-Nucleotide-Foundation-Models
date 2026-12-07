@@ -1,2 +1,298 @@
 # Newly discovered candidates pending manual review.
-[]
+- name: HGDNA
+  title: 'HGDNA: Overlapping k-mer Tokenization for Efficient Autoregressive Genomic Language Models'
+  url: http://arxiv.org/abs/2611.29400v1
+  source: arXiv
+  date: '2026.11'
+  abstract: The domain of genomic language models (gLMs) has advanced rapidly, with models pretrained on diverse multi-species
+    genomic corpora demonstrating their remarkable capabilities. While the effect of simple nucleotide-level tokenization
+    on long-context modeling is well established, overlapping k-mer tokenization remains underexplored in causal pretraining,
+    despite its rich neighborhood information. Here, we thoroughly revisit overlapping tokenization and introduce HGDNA, a
+    hybrid linear-attention gLM with causal language modeling (CLM) pretraining and a shared token-prediction interface for
+    downstream adaptation, using a species-classification auxiliary task and shared class tokens. HGDNA delivers competitive
+    performance across sequence classification and frozen-embedding evaluations, supporting both short-range and long-range
+    tasks with 30M parameters and 19B pretraining tokens. Code is available at https://github.com/Sophie10001b/HGDNA
+  status: pending_review
+  domain_hint: dna
+  scope_hint: generative
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:dna
+  - dna:genomic
+  - model:causal language
+  - model:language model
+  - model:pretrained
+  - model:pretraining
+  - nucleotide:nucleotide
+  discovery_query: genome language model
+  discovered_at: '2026-12-07'
+  score: 18
+- name: RAGenome
+  title: 'RAGenome: Scaling Retrieval-Based Genomic Language Models to Long Contexts'
+  url: http://arxiv.org/abs/2610.11761v1
+  source: arXiv
+  date: '2026.10'
+  abstract: The genome holds the blueprint that governs the biological properties of the cell. Consequently, advancing our
+    knowledge of genomic function is crucial both for a broader understanding of biology and for continued biomedical advances.
+    The success of large language models on natural language and protein sequences has motivated similar efforts on genomic
+    data. However, standard genomic language models (gLMs) often require extremely large computational resources and still
+    fall behind traditional methods on some downstream tasks. Recently, MSA-based pretraining has been proposed as an efficient
+    alternative, but existing models are limited to short input contexts, restricting their use to short-range tasks, such
+    as variant effect prediction. In this work, we present RAGenome, the first retrieval-based gLM that scales pretraining
+    to longer contexts (100$\times$ longer than existing MSA-based gLMs), allowing it to capture both across-species evolutionary
+    relationships and within-species longer-range interactions. Trained on whole-genome alignments from 100 vertebrates, RAGenome
+    substantially improves the long-range capabilities of MSA-based gLMs, raising gene finding performance from 0.45 to 0.60,
+    while remaining competitive on purely evolutionary-based tasks like prioritizing pathogenic variants. RAGenome provides
+    competitive gLM performance at a fraction of the training cost, unifying evolutionary modeling and long-range capabilities
+    within a single, flexible, scalable framework. Code is available at https://github.com/PanosAntoniadis/RAGenome.
+  status: pending_review
+  domain_hint: dna_rna
+  scope_hint: multimodal
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:genome
+  - dna:genomic
+  - model:language model
+  - model:pretraining
+  - rna:rna
+  discovery_query: genome language model
+  discovered_at: '2026-12-07'
+  score: 14
+- name: Needs naming
+  title: Attribution-based diagnostics for single-cell foundation models
+  url: http://arxiv.org/abs/2611.02335v2
+  source: arXiv
+  date: '2026.11'
+  abstract: 'Single-cell RNA foundation models (scFMs) are increasingly used for in-silico biological discovery, yet predictive
+    performance alone does not reveal whether their decisions rely on biologically meaningful signals or model-specific shortcuts.
+    We systematically investigate post-hoc attribution of downstream predictions across two tasks: cell-type annotation using
+    pretrained Cell2Sentence and scGPT models, and perturbation prediction using scGPT+STATE in a controlled setting. For
+    cell annotation, we use attribution to assess whether predictions rely on established marker genes and how their relevance
+    varies with model architecture, expression rank, and the surrounding cellular context. For perturbation prediction, we
+    compare attribution patterns with known regulatory ground-truth in a synthetic setting to assess what they reveal about
+    the model''s learned computations. Across these tasks, attribution reveals biological feature use, contextual interactions,
+    contributions from different input pathways, learning progression, associations with prediction quality, and potential
+    pitfalls that are not fully captured by standard performance metrics. Experiments with complete and limited regulatory
+    knowledge further demonstrate that conclusions drawn from attribution depend strongly on the choice of biological reference,
+    baseline, and null model. Together, these findings highlight the value of attribution as a flexible post-hoc diagnostic
+    for understanding model behavior, identifying potential issues, and informing the development of scFMs.'
+  status: pending_review
+  domain_hint: rna
+  scope_hint: specialized
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - model:foundation model
+  - model:gpt
+  - model:pretrained
+  - rna:rna
+  discovery_query: RNA foundation model
+  discovered_at: '2026-12-07'
+  score: 13
+- name: Needs naming
+  title: What DNA Foundation Models Learn Beyond Sequence Composition
+  url: http://arxiv.org/abs/2610.15711v1
+  source: arXiv
+  date: '2026.10'
+  abstract: Do genomic foundation models (FMs) provide predictive information beyond simple sequence composition? We evaluate
+    frozen representations from five DNA FMs against normalized k-mer frequencies across 57 genomic classification datasets
+    and two exploratory gene-expression regression tasks. Simple k-mer features remain competitive with most models, whereas
+    NTv3 shows a consistent advantage; the ranking is robust to globally fixed and multi-scale k-mer baselines and alternative
+    downstream probes. To test incremental predictive utility directly, we compare global 6-mer features with their concatenation
+    with each FM embedding under a matched Random Forest protocol. NTv3 improves 46 of 57 datasets (mean $Δ$MCC = +0.072),
+    while Caduceus provides smaller gains and the other models do not improve mean MCC. We separately decompose embeddings
+    into a component linearly predictable from 6-mer frequencies and a ridge residual, finding that linear recoverability
+    does not reliably indicate downstream utility. Exact 6-mer-preserving shuffles further reveal task-relevant sequence-order
+    sensitivity, most pronounced for NTv3, although order sensitivity alone does not guarantee predictive improvements. Our
+    results establish compositional features as essential controls and offer complementary diagnostics for evaluating the
+    added value of frozen genomic representations, without making claims about fine-tuning capacity.
+  status: pending_review
+  domain_hint: dna_rna
+  scope_hint: general
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:dna
+  - dna:genomic
+  - model:foundation model
+  - rna:rna
+  discovery_query: DNA foundation model
+  discovered_at: '2026-12-07'
+  score: 12
+- name: Needs naming
+  title: Training-Data Extraction from Genomic Language Models
+  url: http://arxiv.org/abs/2610.15396v1
+  source: arXiv
+  date: '2026.10'
+  abstract: Genomic language models generate long nucleotide continuations from short prefixes, exposing a direct route for
+    studying training-sequence extraction through the generation interface. We present an output-only black-box attack on
+    Evo 2 that selects convergent groups of repeated generations without gradients, token likelihoods, or training-corpus
+    access during candidate selection. Recovered content is then scored by an evaluator combining aligned length, nucleotide
+    identity, match multiplicity, and sequence complexity. Across 304 runs on Evo 2 7B with bacteriophage and plasmid prefixes,
+    the attack yields 888 candidate clusters, of which 85 match training segments of at least 500 bp, giving a cluster-level
+    attack success rate of 9.57%. Final filtering retains 22 uniquely matched extraction events at the 500-bp threshold and
+    15 at 1,000 bp, covering 14 and 7 distinct training-sequence regions, respectively. Within-category source-homology screening
+    retains 11 of the 22 events at a 99% exclusion threshold and four at 98%, with the latter mapping to two reference regions.
+    The results establish convergence among repeated nucleotide generations as a practical output-only signal for recovering
+    long training-sequence segments and characterize how recovery depends on prefix length, cluster size, perplexity, early
+    stopping, and sequence domains.
+  status: pending_review
+  domain_hint: dna
+  scope_hint: generative
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:genomic
+  - model:language model
+  - nucleotide:nucleotide
+  discovery_query: genome language model
+  discovered_at: '2026-12-07'
+  score: 12
+- name: Needs naming
+  title: Scale-Resolved Diagnostics Reveal the Operational Boundaries of Plant Genomic Language Models
+  url: http://arxiv.org/abs/2612.07703v1
+  source: arXiv
+  date: '2026.12'
+  abstract: Genomic language models (gLMs) capture conservation and sequence grammar and are proposed for crop breeding, but
+    whether their scores reach molecular consequences or complex traits is largely untested in breeding-scale panels. We evaluated
+    three plant gLMs (GPN, PlantCaduceus, AgroNT; PlantCAD2 and a grass-trained GPN in some tests) at three scales (sequence,
+    molecular consequence and trait association) in rice (222 accessions, 5 traits), Arabidopsis (1001 Genomes, 6 traits)
+    and maize (229-236 lines, 3 traits). Probes on frozen encoders read codon position (accuracy 85-97%). Scores separated
+    stop-gain from synonymous variants (AUC 0.70-0.82) but barely missense or splice-site variants (0.48-0.59), and consequence-class
+    probes underperformed a codon-only baseline. Most-constrained non-coding variants were depleted in open chromatin in 19
+    of 21 model-tissue comparisons, whereas alignment conservation was enriched in all five contexts tested (significantly
+    in three). Only among maize SNPs alignable across angiosperms were model scores also enriched. Gene-level scores were
+    nearly uncorrelated with GWAS statistics ($|ρ| \leq 0.08$), constrained rice variants were not enriched among trait-associated
+    ones (0.8- to 1.1-fold), GPN's top SNP at association loci was the lead no more often than chance, and embeddings rarely
+    exceeded both genomic best linear unbiased prediction and control projections of the genotypes. A GPN trained within the
+    target clade had higher coding-constraint enrichment in all three species and slightly higher trait association in two.
+    Variants scored as most damaging were concentrated among rare variants (odds ratio 1.4-5.7), which our association scans
+    excluded. In these panels, gLMs read sequence grammar and flagged stop-gain variants but not common trait-associated ones.
+  status: pending_review
+  domain_hint: dna_rna
+  scope_hint: specialized
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:genome
+  - dna:genomic
+  - model:language model
+  - rna:codon
+  discovery_query: genome language model
+  discovered_at: '2026-12-07'
+  score: 12
+- name: Needs naming
+  title: Scaling RNA Foundation Models through Iterative Refinement
+  url: http://arxiv.org/abs/2610.13106v1
+  source: arXiv
+  date: '2026.10'
+  abstract: Biological function in RNA is encoded across scales, from local sequence motifs to long-range structural dependencies.
+    Conventional RNA foundation models couple parameter capacity and inference depth within a fixed architecture, prescribing
+    a fixed computation graph for each inference. Here we present Eco-RNA, an 80M-parameter RNA foundation model that makes
+    inference depth adjustable through learned iterative refinement. Its shared, input-conditioned Transformer core refines
+    sequence representations through repeated application. The iteration count is selected after training and controls effective
+    depth at fixed model parameters. We train across recurrent depths with masked reconstruction, state regularization, and
+    a one-sided loss that anchors deeper reconstruction to a shallow reference. On the 70-assay RNAGym fitness benchmark,
+    increasing refinement from one to four iterations raises aggregate absolute Spearman correlation from 0.242 to 0.286,
+    with the gain retained through eight iterations. At four iterations, Eco-RNA surpasses the current SOTA Evo 2 40B on all
+    three aggregate fitness metrics despite 500x fewer parameters. Its iteration configurations advance the compute-performance
+    Pareto frontier among the evaluated models. It also outperforms the evaluated baselines in non-coding RNA family classification,
+    RNA secondary-structure prediction, and chemical probing profile prediction. These results establish internal inference
+    computation as an effective scaling dimension for RNA foundation models.
+  status: pending_review
+  domain_hint: rna
+  scope_hint: multimodal
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - model:foundation model
+  - model:transformer
+  - rna:rna
+  discovery_query: RNA foundation model
+  discovered_at: '2026-12-07'
+  score: 11
+- name: Sage-Med-Harness
+  title: 'Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem'
+  url: http://arxiv.org/abs/2612.02356v1
+  source: arXiv
+  date: '2026.12'
+  abstract: Artificial intelligence (AI) co-scientists and co-clinicians are rapidly advancing across biomedical research
+    and clinical care. However, scaling such agents to diverse medical tasks is hindered by manual harness configuration across
+    domain resources and runtime controls. Here we introduce Sage-Med-Harness, an open framework that builds medical agents
+    on demand by pairing a unified component ecosystem with a co-evolving harness composer. The ecosystem standardizes over
+    10,000 medical components, combining open-source domain resources with runtime controls extracted from published studies.
+    It audits each component for runnability and safety, and links dependencies, compatibility, and alternatives in a relation
+    graph. For each task, the composer queries this graph to assemble a candidate agent, and an independent evaluator reviews
+    trial runs to guide revisions before verified configurations return to the ecosystem for reuse. We applied Sage-Med-Harness
+    in five case studies spanning cancer target prioritization, clinical trial analysis, viral genomics, clinical diagnosis,
+    and digital pathology. Notably, assembled agents surpassed the per-rank best of 74 nucleotide foundation models across
+    all five viral taxonomic ranks on ViroBench (85.8% versus 76.0% Macro-F1), and reproduced AI-based PD-L1 whole-slide scoring
+    with 0.930 intraclass correlation against pathologist scores. More broadly, Sage-Med-Harness turns community-wide biomedical
+    advances and verified workflows into an open, continually evolving foundation for generalist medical AI.
+  status: pending_review
+  domain_hint: dna_rna
+  scope_hint: specialized
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:genomic
+  - model:foundation model
+  - nucleotide:nucleotide
+  - rna:rna
+  discovery_query: nucleotide foundation model
+  discovered_at: '2026-12-07'
+  score: 11
+- name: Pruning DNA Sequence
+  title: Pruning DNA Sequence
+  url: http://arxiv.org/abs/2611.10386v1
+  source: arXiv
+  date: '2026.11'
+  abstract: Data pruning can substantially reduce training cost by removing examples that contribute little additional learning
+    signal, but it has not been studied for DNA language-model pretraining. We introduce Sequence Pruning (SP), a dynamic
+    pruning framework that removes genomic sequences as they become easy for the model to predict. SP uses per-sequence pretraining
+    accuracy computed directly from the model's forward pass, requiring no separate scoring model or additional pass over
+    the corpus. We evaluate SP across five pretraining settings spanning two corpora, three model families, and both MLM and
+    CLM objectives, with downstream evaluation on five genomic benchmarks. SP reduces pretraining data processing by up to
+    96% while largely preserving downstream performance. At moderate savings, pruning improves performance by up to 1.2 MCC
+    points over full-data pretraining; at the highest savings, pretraining uses only 4% of the baseline GPU hours with little
+    performance loss. SP also outperforms the dynamic pruning methods InfoBatch and BPAS across most comparisons. Beyond accuracy,
+    our framework supports alternative criteria such as perplexity and EL2N, although accuracy yields the strongest downstream
+    performance at matched savings. These results show that genomic pretraining does not require repeatedly processing all
+    available sequences and that dynamic sequence-level pruning can substantially improve its data and computational efficiency.
+    Code is available at https://github.com/FaiasPromit/pruning-dna-sequence.
+  status: pending_review
+  domain_hint: dna_rna
+  scope_hint: general
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:dna
+  - dna:genomic
+  - model:language model
+  - model:pretraining
+  - rna:rna
+  discovery_query: DNA language model
+  discovered_at: '2026-12-07'
+  score: 10
+- name: IsoAlign
+  title: 'IsoAlign: Isoform-Aware DNA-Protein Alignment via Joint-Embedding Predictive Architectures'
+  url: http://arxiv.org/abs/2611.00241v1
+  source: arXiv
+  date: '2026.10'
+  abstract: 'Genomic foundation models (GFMs) have emerged as a powerful paradigm for learning DNA sequence representations,
+    yet existing self-supervised pretraining strategies overlook alternative splicing and underperform compared to specialized
+    models. To address this gap, we introduce IsoAlign, a multimodal framework that grounds genomic pretraining in isoform-aware
+    DNA-protein alignment to learn biologically meaningful representations. IsoAlign aligns transcripts to their corresponding
+    protein isoforms, capturing both coding sequences and broader regulatory contexts, using two Joint-Embedding Predictive
+    Architectures (JEPA): DNA-Protein JEPA (DP-JEPA), which predicts protein representations from DNA using contrastive alignment,
+    and Isoform-Masked JEPA (IM-JEPA), which models relationships among alternative isoforms of the same gene through masked
+    protein prediction. We evaluate the learned DNA representations of these architectures across a multi-metric evaluation
+    suite spanning tasks, including the prediction of pathogenicity, fitness, gene expression, and TF binding. Our results
+    demonstrate that isoform-aware cross-modal alignment using JEPA significantly improves functional representations and
+    downstream performance, establishing a promising direction for GFM pretraining.'
+  status: pending_review
+  domain_hint: dna_rna
+  scope_hint: multimodal
+  reason: Matched nucleotide-sequence and language/foundation-model signals; requires manual scope and metadata review.
+  matched_terms:
+  - dna:dna
+  - dna:genomic
+  - model:foundation model
+  - model:pretraining
+  - rna:rna
+  discovery_query: genome foundation model
+  discovered_at: '2026-12-07'
+  score: 10
